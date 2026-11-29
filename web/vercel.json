@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/cleanup.js": {
+      "experimentalTriggers": [{ "type": "queue/v2beta", "topic": "cleanup" }]
+    }
+  }
+}

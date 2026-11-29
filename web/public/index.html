@@ -73,7 +73,7 @@ $('form').addEventListener('submit', async (event) => {
       const job = await call('/api/status', { code, id });
       if (job.state === 'running') { say(`Рендер идёт: ${Math.round((Date.now() - started) / 1000)} с`); continue; }
       if (job.state === 'failed') throw new Error(job.error);
-      say('Готово. Файл хранится сутки.');
+      say('Готово. Скачайте сразу: файл хранится не дольше часа.');
       const link = Object.assign(document.createElement('a'), { href: job.url, textContent: 'Скачать видео' });
       const player = Object.assign(document.createElement('video'), { src: job.url, controls: true, playsInline: true });
       $('result').append(link, player);

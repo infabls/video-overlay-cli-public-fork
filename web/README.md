@@ -1,6 +1,6 @@
 # Overlay service (Vercel)
 
-Upload a video, pick a style, get the video with a game HUD. The page uploads straight to Vercel Blob, `api/render` starts a Vercel Sandbox from a prepared snapshot, `api/status` returns the result link. Files are removed after a day (on the next render).
+Upload a video, pick a style, get the video with a game HUD. The page uploads straight to Vercel Blob, `api/render` starts a Vercel Sandbox from a prepared snapshot, `api/status` returns the result link. Files are kept for one hour: a delayed Vercel Queues message (`api/cleanup.js`, `lib/files.js`) removes them; `FILE_TTL_SECONDS` changes the time.
 
 | File | Role |
 | --- | --- |
@@ -10,8 +10,9 @@ Upload a video, pick a style, get the video with a game HUD. The page uploads st
 | `setup.mjs` | builds the snapshot; run again after changing themes, `job.mjs` or `render.mjs` |
 | `trial.mjs` | one-off render from this computer, prints time and active CPU |
 | `e2e.mjs` | live check of the deployed service |
+| `blobs.mjs` | lists stored files with their age |
 
-Themes come from branch `gta-sa` on GitHub, so push theme changes before `setup.mjs`.
+Themes come from branch `main` on GitHub, so push theme changes before `setup.mjs`.
 
 Environment: `BLOB_READ_WRITE_TOKEN` (added by the Blob store), `ACCESS_CODE`, `SNAPSHOT_ID`. A local copy of the last two is in `.env.access` (git-ignored).
 

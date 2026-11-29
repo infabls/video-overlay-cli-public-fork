@@ -35,7 +35,7 @@ Edit `hud-react/src/components/Hud.tsx` (layout, icon in `hud-react/public/`, fo
 
 ## Updates from the original author
 
-This repository is a fork of `Bupyc/video-overlay-cli`: remote `upstream` is the author, `origin` is the fork. `main` mirrors upstream; the GTA work lives on branch `gta-sa`, and all changes are additive (new attributes, new flag), so existing layouts behave as before. To pull the author's updates and rebase: `.\scripts\sync-upstream.ps1`.
+This repository is a fork of `Bupyc/video-overlay-cli`: remote `upstream` is the author, `origin` is the fork. our own work lives on `main` on top of upstream, and all changes are additive (new attributes, new flag), so existing layouts behave as before. To merge the author's updates: `.\scripts\sync-upstream.ps1`.
 
 ## Folder layout
 

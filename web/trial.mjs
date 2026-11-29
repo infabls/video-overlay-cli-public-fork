@@ -15,7 +15,7 @@ const started = Date.now();
 const log = (message) => console.log(`[${Math.round((Date.now() - started) / 1000)}s] ${message}`);
 
 const sandbox = await Sandbox.create({
-  source: { type: 'git', url: 'https://github.com/infabls/video-overlay-cli.git', revision: 'gta-sa', depth: 1 },
+  source: { type: 'git', url: 'https://github.com/infabls/video-overlay-cli.git', revision: 'main', depth: 1 },
   image: 'vercel/sandbox/node:24',
   resources: { vcpus: 4 },
   timeout: 40 * 60 * 1000,

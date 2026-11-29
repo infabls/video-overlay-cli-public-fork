@@ -7,7 +7,7 @@ import path from 'node:path';
 
 const root = '/vercel/video-overlay-cli';
 const sandbox = await Sandbox.create({
-  source: { type: 'git', url: 'https://github.com/infabls/video-overlay-cli.git', revision: 'gta-sa', depth: 1 },
+  source: { type: 'git', url: 'https://github.com/infabls/video-overlay-cli.git', revision: 'main', depth: 1 },
   image: 'vercel/sandbox/node:24', resources: { vcpus: 4 }, timeout: 20 * 60 * 1000, persistent: false,
 });
 

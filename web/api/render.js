@@ -1,18 +1,11 @@
 // Starts a render machine from the snapshot and leaves the job running; the page polls api/status.
 import { Sandbox } from '../lib/sandbox.bundle.mjs';
-import { del, list } from '@vercel/blob';
 import { generateClientTokenFromReadWriteToken } from '@vercel/blob/client';
 import { allowed, isJobId, json, themes } from '../lib/common.js';
+import { removeExpired, scheduleCleanup, ttlSeconds } from '../lib/files.js';
 
 const root = '/vercel/video-overlay-cli';
 const lifetime = 40 * 60 * 1000;
-
-// Blob storage is small, so files older than a day are removed.
-async function cleanUp() {
-  const { blobs } = await list({ limit: 1000 });
-  const old = blobs.filter((blob) => Date.now() - new Date(blob.uploadedAt).getTime() > 24 * 3600 * 1000);
-  if (old.length) await del(old.map((blob) => blob.url));
-}
 
 export async function POST(request) {
   const { code, id, theme, videoUrl, gpxUrl, tz } = await request.json();
@@ -25,10 +18,11 @@ export async function POST(request) {
   };
   if (!isJobId(id) || !themes.includes(theme) || !ours(videoUrl) || (gpxUrl && !ours(gpxUrl))) return json({ error: 'bad request' }, 400);
 
-  await cleanUp();
+  await removeExpired();
+  await scheduleCleanup(id, 'all');
   const resultPath = `results/${id}.mp4`;
   const uploadToken = await generateClientTokenFromReadWriteToken({
-    pathname: resultPath, validUntil: Date.now() + lifetime, addRandomSuffix: false, allowOverwrite: true,
+    pathname: resultPath, validUntil: Date.now() + lifetime, addRandomSuffix: false, allowOverwrite: true, cacheControlMaxAge: Math.max(60, ttlSeconds),
     allowedContentTypes: ['video/mp4'], maximumSizeInBytes: 900 * 1024 * 1024,
   });
   const sandbox = await Sandbox.create({
