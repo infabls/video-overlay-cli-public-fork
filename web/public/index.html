@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Игровой оверлей на видео</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0e1013; color: #e8e8e8; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 480px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 24px; }
+  label { display: block; margin: 16px 0 4px; }
+  input, select, button { box-sizing: border-box; width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #333a44; background: #171a20; color: inherit; font: inherit; }
+  button { margin-top: 24px; background: #2f81f7; border: 0; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  small { color: #97a0ad; }
+  #status { margin-top: 20px; white-space: pre-wrap; }
+  a { color: #6cb2ff; }
+  video { width: 100%; margin-top: 12px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Игровой оверлей на видео</h1>
+  <form id="form">
+    <label for="video">Видео (MP4, оригинал с камеры)</label>
+    <input id="video" type="file" accept="video/mp4,video/quicktime,.insv" required>
+    <label for="gpx">Трек GPX <small>(не нужен, если GPS записан в самом видео)</small></label>
+    <input id="gpx" type="file" accept=".gpx">
+    <label for="theme">Стиль</label>
+    <select id="theme">
+      <option value="nfsu2">NFS Underground 2</option>
+      <option value="gta-sa">GTA San Andreas</option>
+    </select>
+    <label for="tz">Сдвиг часов от UTC</label>
+    <input id="tz" type="number" step="0.5" value="0">
+    <label for="code">Код доступа</label>
+    <input id="code" type="password" required autocomplete="current-password">
+    <button id="go">Сделать видео</button>
+  </form>
+  <div id="status" role="status"></div>
+  <div id="result"></div>
+  <p><small>Карта: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors.</small></p>
+</main>
+<script type="module">
+import { upload } from 'https://esm.sh/@vercel/blob@2.9.0/client';
+const $ = (id) => document.getElementById(id);
+const say = (text) => { $('status').textContent = text; };
+async function call(path, body) {
+  const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || `Ошибка ${response.status}`);
+  return data;
+}
+$('form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  $('go').disabled = true;
+  $('result').replaceChildren();
+  const id = crypto.randomUUID();
+  const code = $('code').value;
+  const send = async (file, name) => (await upload(`uploads/${id}/${name}`, file, {
+    access: 'public', handleUploadUrl: '/api/upload', clientPayload: code, multipart: true,
+    onUploadProgress: ({ percentage }) => say(`Загрузка ${name}: ${Math.round(percentage)}%`),
+  })).url;
+  try {
+    const videoUrl = await send($('video').files[0], 'video.mp4');
+    const gpxUrl = $('gpx').files[0] ? await send($('gpx').files[0], 'track.gpx') : undefined;
+    say('Запускаю рендер…');
+    await call('/api/render', { code, id, theme: $('theme').value, videoUrl, gpxUrl, tz: $('tz').value });
+    const started = Date.now();
+    for (;;) {
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+      const job = await call('/api/status', { code, id });
+      if (job.state === 'running') { say(`Рендер идёт: ${Math.round((Date.now() - started) / 1000)} с`); continue; }
+      if (job.state === 'failed') throw new Error(job.error);
+      say('Готово. Файл хранится сутки.');
+      const link = Object.assign(document.createElement('a'), { href: job.url, textContent: 'Скачать видео' });
+      const player = Object.assign(document.createElement('video'), { src: job.url, controls: true, playsInline: true });
+      $('result').append(link, player);
+      break;
+    }
+  } catch (error) {
+    say(`Ошибка: ${error.message}`);
+  } finally {
+    $('go').disabled = false;
+  }
+});
+</script>
+</body>
+</html>

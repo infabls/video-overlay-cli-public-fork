@@ -1,0 +1,19 @@
+{
+  "name": "overlay-service",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "trial": "node --env-file=.env.local trial.mjs",
+    "build": "esbuild lib/sandbox-entry.js --bundle --platform=node --format=esm --outfile=lib/sandbox.bundle.mjs --log-level=warning --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\""
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "@vercel/sandbox": "^5.0.0"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
