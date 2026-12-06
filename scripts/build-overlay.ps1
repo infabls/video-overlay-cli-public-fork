@@ -8,7 +8,7 @@
   .\scripts\build-overlay.ps1 -Theme gta-sa -Video ... -Gpx ... -Output .\renders\gta-sa.mp4
 
 .NOTES
-  Themes: gta-sa (React app in hud-react/ + Go radar from layouts/gta-sa.xml), nfsu2 (themes/nfsu2, draws its own minimap).
+  Themes: gta-sa (React app in hud-react/ + Go radar from layouts/gta-sa.xml), gta-vc (themes/gta-vc + vector radar themes/gta-vc-radar), nfsu2 (themes/nfsu2, draws its own minimap).
   Needs: ffmpeg/ffprobe in PATH, Node + pnpm, Chrome. The first run installs dependencies.
   The clock shows GPX time + TzHours; speed, distance and heading come from the GPX track.
 #>
@@ -33,7 +33,7 @@ param(
   [string]$Work = ""
 )
 $ErrorActionPreference = "Stop"
-if ($Map -eq "vector" -and $Theme -notin "nfsu2", "gta-sa") { throw "-Map vector is supported by the nfsu2 and gta-sa themes only" }
+if ($Map -eq "vector" -and $Theme -notin "nfsu2", "gta-sa", "gta-vc") { throw "-Map vector is supported by the nfsu2, gta-sa and gta-vc themes only" }
 $root = Split-Path -Parent $PSScriptRoot
 $themesDir = Join-Path $root "themes"
 if (-not $Cli) { $Cli = Join-Path $root "bin/video-overlay-cli.exe" }
@@ -47,6 +47,11 @@ if ($Theme -eq "gta-sa") {
   $themeDir = Join-Path $root "hud-react\build"
   if ($Map -eq "vector") { $radarTheme = Join-Path $themesDir "gta-sa-radar" }
   elseif (-not $Layout) { $Layout = "layouts\gta-sa.xml" }
+} elseif ($Theme -eq "gta-vc") {
+  # Vice City: top-right cluster and a vector radar, two small layers (always vector)
+  $themeDir = Join-Path $themesDir "gta-vc"
+  $radarTheme = Join-Path $themesDir "gta-vc-radar"
+  $Map = "vector"
 } else {
   $themeDir = Join-Path $themesDir $Theme
 }

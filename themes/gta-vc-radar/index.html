@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GTA Vice City radar (vector map)</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+    /* radar centre (171, 916), map radius 97 px: measured from a 1920x1080 Vice City screenshot */
+    #map { position: absolute; left: 74px; top: 819px; width: 194px; height: 194px; border-radius: 50%; }
+    #marks { position: absolute; left: 0; top: 0; }
+    #north-letter { font: 900 21px "Arial Black", Arial, "DejaVu Sans", sans-serif; text-anchor: middle; fill: #fff; }
+  </style>
+</head>
+<body>
+  <canvas id="map" width="194" height="194"></canvas>
+  <svg id="marks" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs>
+      <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f2c4f2" /><stop offset="0.5" stop-color="#e09ce4" /><stop offset="1" stop-color="#c77fd0" />
+      </linearGradient>
+    </defs>
+    <!-- lavender ring with a white inner edge and a thin dark outer edge -->
+    <circle cx="171" cy="916" r="107" fill="none" stroke="#3a1040" stroke-width="2" opacity="0.75" />
+    <circle cx="171" cy="916" r="102" fill="none" stroke="url(#ring)" stroke-width="9" />
+    <circle cx="171" cy="916" r="97.5" fill="none" stroke="#fff" stroke-width="2.5" />
+    <!-- player arrow: always points up, the map turns under it -->
+    <polygon points="171,901 181,926 171,920 161,926" fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round" />
+    <g id="north">
+      <circle r="15" fill="#000" stroke="#fff" stroke-width="2" />
+      <text id="north-letter" y="7.5">N</text>
+    </g>
+  </svg>
+  <script src="/__shared/vector-map.js"></script>
+  <script src="map-style.js"></script>
+  <script src="radar.js"></script>
+</body>
+</html>

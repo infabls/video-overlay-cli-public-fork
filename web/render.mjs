@@ -1,12 +1,12 @@
 // Linux port of scripts/build-overlay.ps1 for the vector themes (no Go radar), libx264 on the CPU.
 // Runs inside the render machine from the repository root:
-//   node web/render.mjs <nfsu2|gta-sa> <video> <gpx> <output> [tzHours] [limitSeconds]
+//   node web/render.mjs <nfsu2|gta-sa|gta-vc> <video> <gpx> <output> [tzHours] [limitSeconds]
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 
 const [theme, video, gpx, output, tz = '0', limit = '0'] = process.argv.slice(2);
-if (!['nfsu2', 'gta-sa'].includes(theme) || !output) {
-  throw new Error('usage: render.mjs <nfsu2|gta-sa> <video> <gpx> <output> [tzHours] [limitSeconds]');
+if (!['nfsu2', 'gta-sa', 'gta-vc'].includes(theme) || !output) {
+  throw new Error('usage: render.mjs <nfsu2|gta-sa|gta-vc> <video> <gpx> <output> [tzHours] [limitSeconds]');
 }
 const fps = 10;
 const work = `/tmp/overlay-${theme}`;
@@ -27,7 +27,9 @@ if (Number(limit) > 0) duration = Math.min(duration, Number(limit));
 // layers over the video, bottom to top
 const layers = theme === 'gta-sa'
   ? [['themes/gta-sa-radar', `${work}/radar`], ['hud-react/build', `${work}/frames`]]
-  : [[`themes/${theme}`, `${work}/frames`]];
+  : theme === 'gta-vc'
+    ? [['themes/gta-vc-radar', `${work}/radar`], ['themes/gta-vc', `${work}/frames`]]
+    : [[`themes/${theme}`, `${work}/frames`]];
 
 const started = Date.now();
 for (const [dir, frames] of layers) {

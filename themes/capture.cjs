@@ -9,7 +9,7 @@
 // clip = null (default) captures the whole frame. Output: <out>/hud_0000.png ... and <out>/clip.json
 // {x, y, width, height} - where to overlay the frames on the video.
 //
-// Sample: { hour, minute, elapsed, speedKph, accelKph, distanceKm, lat, lon, heading, wanted, unit }
+// Sample: { hour, hour24, minute, elapsed, speedKph, accelKph, distanceKm, lat, lon, heading, wanted, unit }
 // A theme can request map tiles from /__tile/{z}/{x}/{y}.png (proxied to --tile-url and cached on disk),
 // or decoded vector tiles from /__vtile/{z}/{x}/{y}.json (see vector-tiles.cjs, --vtile-url = TileJSON).
 // --map raster|vector is passed to the theme as ?map=vector.
@@ -121,6 +121,7 @@ function sampleAt(seconds) {
   const local = new Date(s.ms + tzHours * 3600 * 1000);
   return {
     hour: local.getUTCHours() % 12 || 12,
+    hour24: local.getUTCHours(),
     minute: local.getUTCMinutes(),
     elapsed: seconds,
     speedKph: s.speed,
