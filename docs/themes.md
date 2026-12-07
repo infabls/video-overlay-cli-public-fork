@@ -6,7 +6,7 @@ A theme is a static web page that draws a game-style HUD. `themes/capture.cjs` o
 | --- | --- | --- |
 | `nfsu2` | `themes/nfsu2/` | Need for Speed: Underground 2 - tachometer with N2O ring, speed (km/h by default, `-Units mph` optional) and gear, small acceleration gauge, circular minimap (OSM tiles reduced to roads and water, labels removed), Bank-style distance box, Trax-style clock box, top-speed call-out. Full-frame, draws its own minimap. Colors are sampled from game screenshots. |
 | `gta-sa` | `hud-react/` + `layouts/gta-sa.xml` | See [gta-sa.md](gta-sa.md). Corner HUD from a React app, radar from the Go renderer. |
-| `gta-vc` | `themes/gta-vc/` + `themes/gta-vc-radar/` | Vice City look, all vector (SVG + vector tiles). Top-right: 24-hour clock, money = distance in metres (yards with `-Units mph`), heart = speed, wanted stars (`-Stars`), weapon box with a stopwatch and the elapsed time under it. Bottom-left: round radar with a lavender ring, green land, white roads, north badge on the ring. Always vector, `-Map` is ignored. |
+| `gta-vc` | `themes/gta-vc/` + `themes/gta-vc-radar/` | Vice City look, all vector (SVG + vector tiles). Top-right: 24-hour clock, money = distance in metres (yards with `-Units mph`), heart = speed, wanted stars (`-Stars`), weapon box with a vector fist; digits in Pricedown (`themes/gta-vc/fonts`). Bottom-left: round radar with a lavender ring, green land, white roads, north badge on the ring. Always vector, `-Map` is ignored. |
 
 ```powershell
 .\scripts\build-overlay.ps1 -Theme nfsu2 -Video E:\DCIM\100GOPRO\GX015729.MP4 -Gpx .\tracks\track.gpx -Output .\renders\nfsu2.mp4
