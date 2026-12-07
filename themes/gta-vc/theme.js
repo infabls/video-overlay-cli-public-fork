@@ -5,24 +5,45 @@
   const $ = (id) => document.getElementById(id);
   const pad = (n, w) => String(Math.max(0, Math.floor(n))).padStart(w, '0');
 
-  // badge-like stars, 8 points, light up from the right as in the game
-  const STAR_R = 20;
-  const STAR_STEP = 41;
+  // sheriff-badge stars: six rays with a ball on each tip, one dark outline around the whole badge;
+  // they light up from the right as in the game
+  const STAR_R = 21;
+  const STAR_STEP = 42;
   const STAR_Y = 178;
   const STAR_RIGHT = 1702;
-  const starPoints = (cx, cy, r) => Array.from({ length: 16 }, (_, i) => {
-    const a = (Math.PI / 8) * i - Math.PI / 2;
-    const k = i % 2 ? r * 0.56 : r;
-    return `${(cx + k * Math.cos(a)).toFixed(2)},${(cy + k * Math.sin(a)).toFixed(2)}`;
-  }).join(' ');
+  const badge = (cx, cy, r) => {
+    const tip = r * 0.84;
+    const ray = Array.from({ length: 12 }, (_, i) => {
+      const ang = (Math.PI / 6) * i - Math.PI / 2;
+      const k = i % 2 ? r * 0.43 : tip;
+      return `${(cx + k * Math.cos(ang)).toFixed(2)},${(cy + k * Math.sin(ang)).toFixed(2)}`;
+    }).join(' ');
+    const balls = Array.from({ length: 6 }, (_, i) => {
+      const ang = (Math.PI / 3) * i - Math.PI / 2;
+      return [cx + tip * Math.cos(ang), cy + tip * Math.sin(ang), r * 0.15];
+    });
+    return { ray, balls };
+  };
+  const shape = (g, { ray, balls }, attrs) => {
+    const poly = document.createElementNS(NS, 'polygon');
+    poly.setAttribute('points', ray);
+    g.appendChild(poly);
+    for (const [x, y, r] of balls) {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', x.toFixed(2));
+      c.setAttribute('cy', y.toFixed(2));
+      c.setAttribute('r', r.toFixed(2));
+      g.appendChild(c);
+    }
+    for (const [k, v] of Object.entries(attrs)) g.setAttribute(k, v);
+    return g;
+  };
   const stars = Array.from({ length: 6 }, (_, i) => {
-    const p = document.createElementNS(NS, 'polygon');
-    p.setAttribute('points', starPoints(STAR_RIGHT - (5 - i) * STAR_STEP, STAR_Y, STAR_R));
-    p.setAttribute('stroke', '#0b0b1e');
-    p.setAttribute('stroke-width', '3.5');
-    p.setAttribute('stroke-linejoin', 'round');
-    $('stars').appendChild(p);
-    return p;
+    const b = badge(STAR_RIGHT - (5 - i) * STAR_STEP, STAR_Y, STAR_R);
+    // outline layer under the fill layer, so rays and balls share one outline
+    $('stars').appendChild(shape(document.createElementNS(NS, 'g'), b,
+      { fill: '#0b0b1e', stroke: '#0b0b1e', 'stroke-width': '4.5', 'stroke-linejoin': 'round' }));
+    return $('stars').appendChild(shape(document.createElementNS(NS, 'g'), b, {}));
   });
 
   // icons sit to the left of their digits, so they follow the text width

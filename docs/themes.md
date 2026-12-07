@@ -53,4 +53,5 @@ Try a theme without a video: `node themes/capture.cjs --theme themes/nfsu2 --gpx
 
 - RPM and gear in `nfsu2` are cosmetic: a fixed gearbox model driven by speed. A GPX has no engine data.
 - Speed and distance come from the track. A GPX with invented timestamps shows invented speeds.
+- A track drawn by hand (gpx.studio and similar) has no `<time>`. `python -I scripts/gpx-add-time.py tracks/in.gpx tracks/in-timed.gpx --avg 81 --start 2026-12-06T07:00:00Z` resamples it every 10 m and adds timestamps: slower in bends, faster on straights, average `--avg` km/h (`--spread` for how much it varies). When the track is shorter than the video, the HUD stops at the last point.
 - The NFS look is drawn from reference screenshots with CSS/SVG; no EA assets are used or redistributed.
