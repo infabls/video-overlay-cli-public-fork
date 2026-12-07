@@ -34,7 +34,7 @@ const layers = theme === 'gta-sa'
 const started = Date.now();
 for (const [dir, frames] of layers) {
   run('node', ['themes/capture.cjs', '--theme', dir, '--gpx', gpx, '--out', frames, '--duration', String(duration),
-    '--fps', String(fps), '--width', '1920', '--height', '1080', '--tz', tz, '--stars', '6', '--units', 'kph', '--map', 'vector']);
+    '--fps', String(fps), '--width', '1920', '--height', '1080', '--tz', tz, '--stars', theme === 'gta-vc' ? '3' : '6', '--units', 'kph', '--map', 'vector']);
 }
 const framesSeconds = seconds(started);
 

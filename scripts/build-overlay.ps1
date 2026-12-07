@@ -52,6 +52,7 @@ if ($Theme -eq "gta-sa") {
   $themeDir = Join-Path $themesDir "gta-vc"
   $radarTheme = Join-Path $themesDir "gta-vc-radar"
   $Map = "vector"
+  if (-not $PSBoundParameters.ContainsKey("Stars")) { $Stars = 3 }
 } else {
   $themeDir = Join-Path $themesDir $Theme
 }

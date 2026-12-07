@@ -1,4 +1,4 @@
-// Vice City top-right cluster: clock, money (distance in metres), heart + speed, wanted stars,
+// Vice City top-right cluster: clock, money (distance in metres), shield (armor) = speed, heart = 99, wanted stars,
 // weapon box (fist). The radar is a separate layer: themes/gta-vc-radar.
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
@@ -25,7 +25,12 @@
     return p;
   });
 
-  // heart sits to the left of the speed digits, so it follows the text width
+  // icons sit to the left of their digits, so they follow the text width
+  const shield = (right, cy, s) => {
+    const x = right - s * 0.5;
+    return `M${x} ${cy - s * 0.55} L${x + s * 0.45} ${cy - s * 0.38} C${x + s * 0.45} ${cy + s * 0.05} ${x + s * 0.3} ${cy + s * 0.32} ${x} ${cy + s * 0.5}`
+      + ` C${x - s * 0.3} ${cy + s * 0.32} ${x - s * 0.45} ${cy + s * 0.05} ${x - s * 0.45} ${cy - s * 0.38} Z`;
+  };
   const heart = (right, cy, s) => {
     const x = right - s;
     return `M${x} ${cy + s * 0.42} C${x - s * 0.62} ${cy - s * 0.05} ${x - s * 0.5} ${cy - s * 0.55} ${x} ${cy - s * 0.3}`
@@ -41,16 +46,20 @@
       `${pad(hour, 2)}:${pad(s.minute, 2)}`,
       `$${pad(metres, 8)}`,
       pad(s.speedKph * (mph ? 0.621371 : 1), 3),
-      s.wanted ?? 6,
+      s.wanted ?? 3,
     ];
     const key = values.join('|');
     if (key === shown) return;
     shown = key;
     $('clock-text').textContent = values[0];
     $('money-text').textContent = values[1];
-    $('speed-text').textContent = values[2];
-    const box = $('speed-text').getBBox();
-    $('heart').setAttribute('d', heart(box.x + 2, 139, 30));
+    const health = $('health-text').getBBox();
+    $('heart').setAttribute('d', heart(health.x + 2, 139, 30));
+    // speed goes left of the heart with a gap, the shield left of the speed
+    const armor = $('armor-text');
+    armor.textContent = values[2];
+    armor.setAttribute('x', (health.x - 62).toFixed(1));
+    $('shield').setAttribute('d', shield(armor.getBBox().x - 4, 138, 34));
     const lit = Math.max(0, Math.min(6, values[3]));
     stars.forEach((p, i) => p.setAttribute('fill', i >= 6 - lit ? 'url(#star-on)' : 'url(#star-off)'));
   };

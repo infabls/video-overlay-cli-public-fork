@@ -26,18 +26,20 @@
         <stop offset="0" stop-color="#ffd2f2" /><stop offset="0.5" stop-color="#ff8fd9" /><stop offset="1" stop-color="#e65cbc" />
       </linearGradient>
       <linearGradient id="star-off" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#2d5fa6" /><stop offset="1" stop-color="#16346a" />
+        <stop offset="0" stop-color="#2a6aa6" /><stop offset="1" stop-color="#174677" />
       </linearGradient>
       <linearGradient id="star-on" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f2fbff" /><stop offset="0.5" stop-color="#9fdcff" /><stop offset="1" stop-color="#5cb4f0" />
+        <stop offset="0" stop-color="#8fd6fb" /><stop offset="0.35" stop-color="#61c2f7" /><stop offset="1" stop-color="#4aaee6" />
       </linearGradient>
     </defs>
 
     <text id="clock-text" class="hud" x="1722" y="80" font-size="50" fill="url(#clock)">00:00</text>
     <text id="money-text" class="hud" x="1722" y="118" font-size="50" fill="url(#money)">$00000000</text>
-    <!-- heart + "health": speed, three digits -->
+    <!-- armor line: shield + speed; health: heart + 099 (fixed) -->
+    <path id="shield" fill="url(#clock)" stroke="#0b0b1e" stroke-width="5" stroke-linejoin="round" paint-order="stroke fill" />
+    <text id="armor-text" class="hud" x="1560" y="156" font-size="50" fill="url(#clock)">000</text>
     <path id="heart" fill="url(#pink)" stroke="#0b0b1e" stroke-width="5" stroke-linejoin="round" paint-order="stroke fill" />
-    <text id="speed-text" class="hud" x="1722" y="156" font-size="50" fill="url(#pink)">000</text>
+    <text id="health-text" class="hud" x="1722" y="156" font-size="50" fill="url(#pink)">099</text>
     <g id="stars"></g>
 
     <!-- weapon box: fist icon (fist.svg, vectorised with VTracer) -->
